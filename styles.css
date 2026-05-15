@@ -1,0 +1,630 @@
+:root {
+  --bg: #090909;
+  --bg-soft: #141414;
+  --panel: rgba(255, 255, 255, 0.06);
+  --panel-strong: rgba(255, 255, 255, 0.1);
+  --text: #f4efef;
+  --muted: #c6b8b8;
+  --accent: #1f9d55;
+  --accent-bright: #7cff8a;
+  --space: #6b35ff;
+  --space-hot: #b86cff;
+  --line: rgba(255, 255, 255, 0.08);
+  --shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --container: 1140px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 78% 14%, rgba(184, 108, 255, 0.25), transparent 18%),
+    radial-gradient(circle at 14% 34%, rgba(124, 255, 138, 0.16), transparent 28%),
+    radial-gradient(circle at 52% 76%, rgba(107, 53, 255, 0.18), transparent 34%),
+    linear-gradient(180deg, #050505 0%, #0d0d0d 100%);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+code {
+  color: #ff9aad;
+}
+
+.container {
+  width: min(calc(100% - 2rem), var(--container));
+  margin: 0 auto;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(16px);
+  background: rgba(5, 5, 5, 0.78);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav-wrap,
+.footer-wrap,
+.hero-grid,
+.venue-strip-inner,
+.venue-items,
+.split-layout,
+.card-grid,
+.contact-panel,
+.member-grid,
+.booking-grid,
+.release-grid,
+.events-header,
+.music-highlight {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.nav-wrap {
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  padding: 1rem 0;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.logo-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-bright), #111 50%, var(--space));
+  box-shadow: 0 0 24px rgba(124, 255, 138, 0.28);
+  font-family: "Oswald", sans-serif;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.brand-copy {
+  display: inline-flex;
+  flex-direction: column;
+  line-height: 1;
+  gap: 0.25rem;
+}
+
+.brand-copy strong,
+h1,
+h2,
+h3 {
+  font-family: "Oswald", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.brand-copy span:last-child,
+.hero-text,
+.body-copy,
+.content-card p,
+.release-card p,
+.release-panel p,
+.member-card p,
+.booking-card p,
+.contact-card p,
+.event-card p,
+.footer-wrap p {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.nav a {
+  font-weight: 600;
+}
+
+.button,
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.92rem 1.35rem;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.button-primary,
+.nav-cta {
+  background: linear-gradient(135deg, var(--accent-bright), var(--accent));
+  color: #061006;
+}
+
+.button-secondary {
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.button-block {
+  width: 100%;
+}
+
+.hero,
+.page-hero {
+  padding: 5.3rem 0 3.5rem;
+}
+
+.hero-grid {
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+}
+
+.eyebrow,
+.section-kicker,
+.card-tag,
+.release-label {
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--accent-bright);
+  font-weight: 800;
+  font-size: 0.8rem;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 0.98;
+}
+
+h1 {
+  font-size: clamp(3.5rem, 8vw, 6.7rem);
+  max-width: 11ch;
+}
+
+h2 {
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  max-width: 12ch;
+}
+
+h3 {
+  font-size: 1.45rem;
+}
+
+.hero-text {
+  max-width: 54ch;
+  font-size: 1.05rem;
+}
+
+.hero-text.narrow {
+  max-width: 45rem;
+}
+
+.hero-subtitle {
+  margin: 0.8rem 0 0;
+  max-width: 28rem;
+  color: #e9f7e9;
+  font-size: clamp(1.05rem, 2vw, 1.45rem);
+  line-height: 1.4;
+  font-weight: 500;
+}
+
+.hero-actions,
+.button-row {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin: 2rem 0 1.25rem;
+}
+
+.hero-points {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.glow-card,
+.content-card,
+.release-card,
+.release-panel,
+.video-placeholder,
+.contact-card,
+.member-card,
+.booking-card,
+.event-card,
+.cover-art,
+.cover-thumb,
+.photo-panel,
+.booking-photo,
+.story-photo,
+.page-photo-banner {
+  border-radius: var(--radius-lg);
+}
+
+.glow-card {
+  min-height: 460px;
+  position: relative;
+  overflow: hidden;
+}
+
+.glow-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(160deg, rgba(224, 29, 68, 0.1), transparent 40%),
+    radial-gradient(circle at bottom right, rgba(107, 53, 255, 0.34), transparent 34%);
+}
+
+.placeholder-photo,
+.placeholder-cover,
+.member-photo,
+.cover-art {
+  display: grid;
+  place-items: center;
+  min-height: 220px;
+  overflow: hidden;
+  text-align: center;
+  color: white;
+  background:
+    radial-gradient(circle at 22% 18%, rgba(255, 255, 255, 0.15), transparent 2px),
+    radial-gradient(circle at 74% 28%, rgba(255, 255, 255, 0.16), transparent 1px),
+    radial-gradient(circle at 45% 62%, rgba(255, 255, 255, 0.13), transparent 1px),
+    linear-gradient(135deg, rgba(124, 255, 138, 0.2), rgba(107, 53, 255, 0.26)),
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0 10px, transparent 10px 20px),
+    rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: var(--shadow);
+}
+
+.placeholder-photo span,
+.placeholder-cover span,
+.member-photo,
+.cover-art {
+  position: relative;
+  z-index: 1;
+  padding: 1rem;
+  font-family: "Oswald", sans-serif;
+  font-size: 1.25rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.page-photo-banner {
+  margin-top: 2rem;
+  min-height: 360px;
+}
+
+.venue-strip {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.venue-strip-inner {
+  padding: 1rem 0;
+  gap: 0.6rem;
+}
+
+.venue-label {
+  margin: 0;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--accent-bright);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.venue-items {
+  grid-template-columns: repeat(5, 1fr);
+  text-align: center;
+  color: #d9ffe0;
+  font-weight: 700;
+}
+
+.section {
+  padding: 4.8rem 0;
+}
+
+.photo-story-section {
+  padding-top: 0;
+}
+
+.split-layout {
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+}
+
+.section-dark {
+  background:
+    radial-gradient(circle at 80% 18%, rgba(107, 53, 255, 0.16), transparent 30%),
+    linear-gradient(180deg, rgba(31, 157, 85, 0.12), rgba(255, 255, 255, 0.02));
+}
+
+.section-accent {
+  background:
+    radial-gradient(circle at 78% 30%, rgba(184, 108, 255, 0.18), transparent 24%),
+    linear-gradient(135deg, rgba(31, 157, 85, 0.2), rgba(107, 53, 255, 0.13)),
+    #111;
+}
+
+.section-heading {
+  display: grid;
+  gap: 0.8rem;
+  margin-bottom: 2rem;
+  justify-items: center;
+  text-align: center;
+}
+
+.section-heading.left {
+  justify-items: start;
+  text-align: left;
+}
+
+.section-heading-wide h2 {
+  max-width: none;
+}
+
+.content-card,
+.release-card,
+.release-panel,
+.contact-card,
+.member-card,
+.booking-card,
+.event-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  padding: 1.5rem;
+}
+
+.three-up {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.music-highlight,
+.booking-grid {
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+}
+
+.release-card,
+.release-panel {
+  display: grid;
+  gap: 1rem;
+}
+
+.music-highlight {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.photo-story-grid {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 1.2rem;
+}
+
+.story-photo-tall {
+  grid-row: span 2;
+  min-height: 640px;
+}
+
+.story-photo-wide {
+  min-height: 300px;
+}
+
+.story-photo-square {
+  min-height: 320px;
+}
+
+.text-link {
+  color: var(--accent-bright);
+  font-weight: 700;
+}
+
+.cover-thumb {
+  margin: 0;
+  aspect-ratio: 1 / 1;
+}
+
+.contact-panel {
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+}
+
+.member-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.member-card {
+  display: grid;
+  gap: 1rem;
+}
+
+.member-photo {
+  min-height: 250px;
+}
+
+.member-role {
+  margin: 0;
+  color: var(--accent-bright);
+  font-weight: 700;
+}
+
+.release-grid {
+  grid-template-columns: 1fr;
+}
+
+.release-panel {
+  grid-template-columns: 220px 1fr;
+  align-items: center;
+}
+
+.cover-art {
+  min-height: 220px;
+}
+
+.booking-photo {
+  margin-bottom: 1rem;
+  min-height: 240px;
+}
+
+.media-layout {
+  align-items: center;
+}
+
+.video-placeholder.large {
+  min-height: 300px;
+}
+
+.events-header {
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  margin-bottom: 1.75rem;
+}
+
+.events-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.event-card {
+  display: grid;
+  grid-template-columns: 180px 1fr auto;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.event-date {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, rgba(31, 157, 85, 0.22), rgba(107, 53, 255, 0.12));
+  border: 1px solid var(--line);
+  text-align: center;
+}
+
+.event-date strong {
+  font-family: "Oswald", sans-serif;
+  font-size: 2rem;
+}
+
+.event-meta h3 {
+  margin-bottom: 0.35rem;
+}
+
+.booking-copy {
+  display: grid;
+  gap: 1rem;
+}
+
+.check-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.check-grid p {
+  margin: 0;
+  padding: 1rem 1.1rem;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--line);
+}
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 1.5rem 0 3rem;
+}
+
+.footer-wrap {
+  grid-template-columns: 1fr auto;
+  align-items: center;
+}
+
+@media (max-width: 1024px) {
+  .hero-grid,
+  .split-layout,
+  .three-up,
+  .music-highlight,
+  .photo-story-grid,
+  .contact-panel,
+  .member-grid,
+  .booking-grid,
+  .event-card,
+  .release-panel,
+  .events-header {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .nav-wrap,
+  .footer-wrap,
+  .venue-items {
+    grid-template-columns: 1fr;
+  }
+
+  .nav {
+    justify-content: flex-start;
+  }
+
+  h1,
+  h2 {
+    max-width: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero,
+  .page-hero,
+  .section {
+    padding: 3.7rem 0;
+  }
+
+  .story-photo-tall,
+  .story-photo-wide,
+  .story-photo-square {
+    min-height: 280px;
+  }
+
+  h1 {
+    font-size: 3rem;
+  }
+
+  h2 {
+    font-size: 2.4rem;
+  }
+
+  .check-grid {
+    grid-template-columns: 1fr;
+  }
+}
